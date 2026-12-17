@@ -61,19 +61,19 @@ cb.onchange=()=>{if(L.p.length)L.p.forEach(p=>p.on=cb.checked);else L.o=true;R()
 h.append(cb,el('span','','Lab '+L.n+' • '+(L.t||'(add title & programs)')+'  ['+k+'/'+L.p.length+']'));
 if(L.c){const x=el('button','x','✕');x.title='Remove lab';x.onclick=e=>{e.preventDefault();S.labs.splice(li,1);R()};h.append(x)}d.append(h);
 if(li>=9){const t=el('input');t.value=L.t;t.placeholder='Lab '+L.n+' title';t.oninput=()=>{L.t=t.value};t.style.margin='6px 0';d.append(t)}
+L.p.forEach((p,pi)=>{const r=el('div','pr'),c=el('input');c.type='checkbox';c.checked=p.on;c.onchange=()=>{p.on=c.checked;L.o=true;R()};const text=el('span','',p.x);if(p.pattern)text.style.whiteSpace='pre-line';r.append(c,text);const di=el('input','pi'),gi=el('input','pi');di.type=gi.type='text';di.placeholder='Date';gi.placeholder='Page';di.value=p.d||'';gi.value=p.pg||'';di.oninput=()=>{p.d=di.value};gi.oninput=()=>{p.pg=gi.value};gi.style.width='64px';r.append(di,gi);
+if(p.c){const x=el('button','x','✕');x.onclick=e=>{e.preventDefault();L.p.splice(pi,1);L.o=true;R()};r.append(x)}
+const item=el('div','question-item'),editor=el('details','question-edit'),label=el('label','','Question text'),input=el('textarea'),save=el('button','','Save changes'),error=el('span','question-error');input.value=p.x;label.append(input);save.type='button';save.onclick=()=>{const value=input.value.trim();if(!value){error.textContent='Enter question text.';return}p.x=value;L.o=true;R()};editor.append(el('summary','','Customize question'),label,save,error);item.append(r,editor);d.append(item)});
+const a=el('div','row');a.style.marginTop='6px';const i=el('input');i.placeholder='Add your own program to this lab…';const b=el('button','','Add');
+b.onclick=()=>{if(i.value.trim()){L.p.push({x:i.value.trim(),on:true,c:true});L.o=true;R()}};a.append(i,b);d.append(a);
 if(L.p.some(p=>p.pattern)){
-const maker=el('div','pattern-maker');maker.append(el('strong','','2.1 Pattern Questions — add your own'));
+const maker=el('div','pattern-maker');maker.append(el('strong','','Pattern Questions — add your own'));
 const promptLabel=el('label','','Question instructions');const prompt=el('textarea');prompt.id='patternPrompt';prompt.placeholder='E.g. Write a C program to print the following pattern:';promptLabel.append(prompt);
 const rowsLabel=el('label','','Pattern rows (one row per line)');const rows=el('textarea');rows.id='patternRows';rows.placeholder='5 4 3 2 1\n5 4 3 2\n5 4 3';rowsLabel.append(rows);
 const addPattern=el('button','','Add pattern question'),message=el('span');message.style.cssText='display:block;color:var(--mu);font-size:12px;margin-top:6px';
 addPattern.type='button';addPattern.onclick=()=>{const q=prompt.value.trim(),pattern=rows.value.trim();if(!q||!pattern){message.textContent='Enter both the question instructions and pattern rows.';return}
 const letter=patternLetter(L.p.filter(p=>p.pattern).length+1);L.p.push({x:'2.1 Pattern Questions ('+letter+'): '+q+'\n'+pattern,on:true,c:true,pattern:true});L.o=true;R()};
-maker.append(promptLabel,rowsLabel,addPattern,message);d.append(maker)}
-L.p.forEach((p,pi)=>{const r=el('div','pr'),c=el('input');c.type='checkbox';c.checked=p.on;c.onchange=()=>{p.on=c.checked;L.o=true;R()};const text=el('span','',p.x);if(p.pattern)text.style.whiteSpace='pre-line';r.append(c,text);const di=el('input','pi'),gi=el('input','pi');di.type=gi.type='text';di.placeholder='Date';gi.placeholder='Page';di.value=p.d||'';gi.value=p.pg||'';di.oninput=()=>{p.d=di.value};gi.oninput=()=>{p.pg=gi.value};gi.style.width='64px';r.append(di,gi);
-if(p.c){const x=el('button','x','✕');x.onclick=e=>{e.preventDefault();L.p.splice(pi,1);L.o=true;R()};r.append(x)}
-const item=el('div','question-item'),editor=el('details','question-edit'),label=el('label','','Question text'),input=el('textarea'),save=el('button','','Save changes'),error=el('span','question-error');input.value=p.x;label.append(input);save.type='button';save.onclick=()=>{const value=input.value.trim();if(!value){error.textContent='Enter question text.';return}p.x=value;L.o=true;R()};editor.append(el('summary','','Customize question'),label,save,error);item.append(r,editor);d.append(item)});
-const a=el('div','row');a.style.marginTop='6px';const i=el('input');i.placeholder='Add your own program to this lab…';const b=el('button','','Add');
-b.onclick=()=>{if(i.value.trim()){L.p.push({x:i.value.trim(),on:true,c:true});L.o=true;R()}};a.append(i,b);d.append(a);box.append(d)});
+maker.append(promptLabel,rowsLabel,addPattern,message);d.append(maker)}box.append(d)});
 $('cnt').textContent='— '+n+' programs in '+m+' labs'}
 $('al').onclick=()=>{const a=v('nn'),t=v('nt');if(a&&t){S.labs.push({n:a,t,p:[],c:true,o:true});$('nn').value=$('nt').value='';R()}};
 function pv(){sy();const q=$('pv');q.textContent='';const add=(t,s)=>{const b=el('b','',t);b.style.cssText=s;q.append(b)};
